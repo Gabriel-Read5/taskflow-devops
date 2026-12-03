@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Gestión de tareas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="logo">TF</span>
+            <h1>TaskFlow</h1>
+        </div>
+        <span id="server-status" class="status">
+            Conectando...
+        </span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Gestión de tareas</h2>
+            <p>Organiza tus actividades y monitorea tu progreso.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total de tareas</span>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pendientes</span>
+                <h2 id="pending">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Completadas</span>
+                <h2 id="completed">0</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h3>Nueva tarea</h3>
+
+            <form id="task-form">
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Título de la tarea"
+                    aria-label="Título de la tarea"
+                    maxlength="120"
+                    required
+                >
+
+                <textarea
+                    id="description"
+                    placeholder="Descripción de la tarea..."
+                    aria-label="Descripción de la tarea"
+                    maxlength="1000"
+                ></textarea>
+
+                <button type="submit">
+                    + Agregar tarea
+                </button>
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section class="task-section">
+            <h3>Mis tareas</h3>
+            <div id="task-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        TaskFlow · Proyecto DevOps · v1.0.0
+    </footer>
+
+</body>
+</html>

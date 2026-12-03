@@ -1,0 +1,15 @@
+node_modules
+.git
+.github
+coverage
+data
+tests
+docs
+monitoring
+.env
+.env.*
+*.log
+*.db
+*.db-shm
+*.db-wal
+README.md
