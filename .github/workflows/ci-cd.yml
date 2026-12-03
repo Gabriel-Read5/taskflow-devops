@@ -1,0 +1,83 @@
+name: TaskFlow CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  continuous-integration:
+    name: Continuous Integration
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Static code analysis
+        run: npm run lint
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Generate coverage report
+        run: npm run test:coverage
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 14
+
+  docker-build:
+    name: Docker Build and Validation
+    runs-on: ubuntu-latest
+    needs: continuous-integration
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Build Docker image
+        run: docker build -t taskflow:ci .
+
+      - name: Start test container
+        run: |
+          docker run -d \
+            --name taskflow-test \
+            -p 3000:3000 \
+            taskflow:ci
+
+      - name: Verify application health
+        run: |
+          curl --fail --retry 10 --retry-connrefused \
+            --retry-delay 3 http://localhost:3000/health
+
+      - name: Verify tasks API
+        run: curl --fail http://localhost:3000/api/tasks
+
+      - name: Display container logs
+        if: always()
+        run: docker logs taskflow-test || true
+
+      - name: Cleanup container
+        if: always()
+        run: docker rm -f taskflow-test || true
